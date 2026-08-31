@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* Visited-node exploration animation: a small circular "pop" that settles
+   into a filled square, giving the traversal a sense of motion. */
+@keyframes rf-visited {
+  0% {
+    transform: scale(0.3);
+    background-color: rgba(56, 189, 248, 0.25);
+    border-radius: 50%;
+  }
+  60% {
+    background-color: rgba(56, 189, 248, 0.65);
+    border-radius: 30%;
+  }
+  100% {
+    transform: scale(1);
+    background-color: #38bdf8;
+    border-radius: 2px;
+  }
+}
+
+/* Shortest-path trace-back animation: a brighter pulse per step. */
+@keyframes rf-path {
+  0% {
+    transform: scale(0.5);
+    background-color: #fde047;
+  }
+  50% {
+    transform: scale(1.3);
+    background-color: #fde047;
+  }
+  100% {
+    transform: scale(1);
+    background-color: #eab308;
+  }
+}
+
+.node-visited-anim {
+  animation: rf-visited 0.45s ease-out forwards;
+}
+
+.node-path-anim {
+  animation: rf-path 0.4s ease-in-out forwards;
+}
